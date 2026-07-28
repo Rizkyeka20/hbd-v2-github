@@ -1,0 +1,1182 @@
+/* === RESET & UMUM === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle, #38192b 0%, #1a0a14 100%);
+    color: #fce4ec;
+    overflow-x: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.hidden-main {
+    display: none;
+}
+
+/* Label & Judul Konten Umum */
+.section-label {
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    color: #ffb6c1;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.section-desc {
+    font-size: 0.95rem;
+    color: #fce4ec;
+    opacity: 0.8;
+    font-style: italic;
+}
+
+/* Teks Efek Neon Lembut */
+.glow-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 182, 193, 0.6), 0 0 20px rgba(255, 182, 193, 0.4);
+    letter-spacing: 2px;
+}
+
+/* === INTERFACE PASSCODE SCREEN === */
+#passcode-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #38192b 0%, #1a0a14 100%);
+    z-index: 2000;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.passcode-container {
+    text-align: center;
+    padding: 20px;
+}
+
+#passcode-input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 182, 193, 0.3);
+    border-radius: 12px;
+    padding: 12px;
+    width: 160px;
+    text-align: center;
+    color: #fce4ec;
+    font-size: 1.8rem;
+    letter-spacing: 8px;
+    outline: none;
+    margin: 25px auto;
+    display: block;
+    transition: all 0.3s;
+}
+
+#passcode-input:focus {
+    border-color: #ffb6c1;
+    box-shadow: 0 0 15px rgba(255, 182, 193, 0.3);
+}
+
+#passcode-btn {
+    background-color: #d60059;
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    letter-spacing: 1px;
+}
+
+#passcode-btn:hover {
+    background-color: #e83a7d;
+    transform: scale(1.05);
+}
+
+#error-msg {
+    color: #ff7675;
+    margin-top: 20px;
+    font-size: 0.95rem;
+    font-style: italic;
+    transition: opacity 0.3s ease;
+}
+
+.error-hidden {
+    opacity: 0;
+}
+
+/* === INTERFACE LAYAR KADO === */
+#gift-screen {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #421c32 0%, #1a0a14 100%);
+}
+
+.gift-container {
+    margin: 50px 0;
+    cursor: pointer;
+    position: relative;
+    width: 150px;
+    height: 150px;
+}
+
+.gift-box {
+    width: 100%;
+    height: 100%;
+    background-color: #d1306e;
+    position: relative;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+.gift-lid {
+    position: absolute;
+    width: 110%;
+    height: 30px;
+    background-color: #e83a7d;
+    top: -28px;
+    left: -5%;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.gift-ribbon-x {
+    position: absolute;
+    width: 25px;
+    height: 100%;
+    background-color: #ffb6c1;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.gift-ribbon-y {
+    position: absolute;
+    height: 25px;
+    width: 100%;
+    background-color: #ffb6c1;
+    top: 40%;
+}
+
+.instruction {
+    font-size: 1rem;
+    color: #ffb6c1;
+    letter-spacing: 1px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* === EFEK KELOPAK JATUH & PARTIKEL === */
+#falling-flowers-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+}
+
+.flower-petal, .burst-particle {
+    position: absolute;
+    pointer-events: none;
+}
+
+.flower-petal {
+    font-size: 1.2rem;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes burst {
+    0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+    100% { transform: translate(var(--mx), var(--my)) scale(1.2); opacity: 0; }
+}
+
+/* === REVISI BARU FITUR 1: DIGITAL BOUQUET === */
+.bouquet-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 60px 20px;
+    text-align: center;
+    position: relative;
+}
+
+.bouquet-interactive-area {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    height: 380px;
+    margin-top: 40px;
+}
+
+/* Pengaturan Bunga-Bunga Terpisah Berbentuk Melengkung Rapi */
+.flower-item {
+    position: absolute;
+    font-size: 2.5rem;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    animation: floatGently 3s ease-in-out infinite alternate;
+}
+
+/* === POSISI AWAL BUNGA MELAYANG (5 BUNGA) === */
+.f1 { left: 10%; top: 15%; animation-delay: 0s; }
+.f2 { left: 28%; top: 5%; animation-delay: 0.3s; }
+.f3 { left: 46%; top: 0%; animation-delay: 0.6s; }
+.f4 { left: 64%; top: 5%; animation-delay: 0.9s; }
+.f5 { left: 82%; top: 15%; animation-delay: 1.2s; }
+
+@keyframes floatGently {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-8px) scale(1.05); }
+}
+
+/* === POSISI BUNGA SAAT DIKLIK (MENANCAP KE 5 TANGKAI) === */
+.flower-item.planted {
+    animation: none;
+    /* Tambahkan translate agar titik pusat bunga tepat berada di koordinat ujung tangkai */
+    transform: translate(-50%, -50%) scale(0.95) !important;
+}
+
+/* Menggunakan hitungan matematika dari panjang & rotasi tangkai */
+.f1.planted { left: calc(50% - 98px); top: 270px; z-index: 10; }  /* Tangkai 1 (Kiri Luar) */
+.f2.planted { left: calc(50% - 58px); top: 195px; z-index: 10; }  /* Tangkai 2 (Kiri Dalam) */
+.f3.planted { left: 50%; top: 160px; z-index: 10; }               /* Tangkai 3 (Tengah Lurus) */
+.f4.planted { left: calc(50% + 58px); top: 195px; z-index: 10; }  /* Tangkai 4 (Kanan Dalam) */
+.f5.planted { left: calc(50% + 98px); top: 270px; z-index: 10; }  /* Tangkai 5 (Kanan Luar) */
+
+/* === DESAIN VAS & TANGKAI (SESUAI GAMBAR BARU) === */
+.vase-wrapper {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 200px;
+    z-index: 5;
+}
+
+/* Vas Pink Transparan */
+.vase-base {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 60px;
+    background-color: rgba(232, 115, 154, 0.7); /* Pink transparan */
+    border-radius: 40px;
+    box-shadow: 0 0 25px rgba(232, 115, 154, 0.3);
+    z-index: 6;
+}
+
+/* Kuping Bulat Vas (Kiri & Kanan) */
+.vase-ear-l, .vase-ear-r {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    background-color: rgba(232, 115, 154, 0.7);
+    border-radius: 50%;
+    top: -15px;
+    z-index: -1;
+}
+.vase-ear-l { left: -15px; }
+.vase-ear-r { right: -15px; }
+
+/* Struktur 5 Tangkai */
+.vase-stems {
+    position: absolute;
+    bottom: 25px; /* Berpusat di dalam vas pink */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 160px;
+    z-index: 5;
+}
+
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    background-color: #799d7a; /* Hijau pucat estetik */
+    transform-origin: bottom center;
+    border-radius: 2px;
+}
+
+/* Rotasi dan Panjang Tangkai */
+.s1 { height: 120px; transform: translateX(-50%) rotate(-55deg); }
+.s2 { height: 155px; transform: translateX(-50%) rotate(-22deg); }
+.s3 { height: 180px; transform: translateX(-50%) rotate(0deg); }
+.s4 { height: 155px; transform: translateX(-50%) rotate(22deg); }
+.s5 { height: 120px; transform: translateX(-50%) rotate(55deg); }
+
+/* Daun Transparan pada Tangkai */
+.leaf {
+    position: absolute;
+    width: 25px;
+    height: 15px;
+    background-color: rgba(121, 157, 122, 0.6); /* Hijau transparan */
+    border-radius: 50%;
+}
+.leaf-left { left: -18px; top: 40%; transform: rotate(-30deg); }
+.leaf-right { right: -18px; top: 60%; transform: rotate(30deg); }
+
+/* Kotak Slide Teks Pesan Bunga (Slide-up Pop) */
+#bouquet-msg-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 182, 193, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 15px 20px;
+    width: 90%;
+    max-width: 340px;
+    margin-top: 15px;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.5s ease-out;
+}
+
+.bouquet-msg-hidden {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.bouquet-msg-show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#bouquet-msg-text {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    font-style: italic;
+    color: #fce4ec;
+}
+
+.instruction-text {
+    font-size: 0.85rem;
+    color: #ffb6c1;
+    margin-top: 15px;
+    opacity: 0.7;
+}
+
+/* === FITUR 2: A LETTER FOR YOU === */
+.letter-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.letter-paper {
+    background-color: #fffafb;
+    color: #5a3846;
+    width: 100%;
+    max-width: 450px;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    text-align: left;
+    margin-top: 30px;
+    position: relative;
+}
+
+.floral-decor { text-align: center; font-size: 1.2rem; letter-spacing: 15px; opacity: 0.9; }
+.top-decor { margin-bottom: 20px; }
+.bottom-decor { margin-top: 40px; }
+.letter-date { text-align: center; font-size: 0.9rem; font-style: italic; margin-bottom: 30px; color: #d1306e; }
+.greeting { font-size: 1.6rem; font-weight: 600; margin-bottom: 20px; }
+.letter-body { font-size: 1.05rem; line-height: 1.8; margin-bottom: 25px; }
+.ps-text { font-style: italic; font-size: 0.95rem; margin-bottom: 30px; padding-left: 15px; border-left: 3px solid #ffb6c1; color: #8b5a70; }
+.signature { text-align: right; margin-top: 20px; }
+.signature p { font-style: italic; margin-bottom: 5px; font-size: 1rem; }
+.sender-name { font-size: 2.2rem; font-style: italic; color: #d1306e; font-weight: normal; }
+
+/* === FITUR 3: PHOTO MEMORIES === */
+/* --- MEMBUAT TEKS JUDUL KE TENGAH --- */
+.gallery-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center; /* Ini kunci utama agar teks ke tengah */
+    width: 100%;
+}
+
+/* Memastikan elemen teks di dalam galeri benar-benar di tengah */
+.gallery-section .section-label,
+.gallery-section h2,
+.gallery-section .section-desc {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+}
+/* Container Utama Stacking Polaroid */
+.polaroid-stack-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px; /* Jarak antar kartu sebelum di-scroll */
+  padding: 20px 16px 100px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+/* Logika Sticky Card Stacking */
+.polaroid-card-sticky {
+  position: sticky;
+  /* Mengatur offset top bertingkat menggunakan custom property --card-index */
+  top: calc(30px + (var(--card-index) * 15px));
+  width: 100%;
+  z-index: var(--card-index);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Bingkai Frame Polaroid */
+.polaroid-frame {
+  position: relative;
+  background-color: #ffffff;
+  padding: 16px 16px 22px 16px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  text-align: center;
+  width: fit-content; /* Memaksa bingkai mengecil menyesuaikan ukuran foto */
+  margin: 0 auto;
+}
+
+/* Gambar Foto di Dalam Polaroid */
+.polaroid-img {
+  width: 260px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  cursor: pointer;
+}
+
+/* Teks Caption Polaroid */
+.polaroid-caption {
+  margin-top: 12px;
+  font-family: 'Caveat', 'Dancing Script', cursive, sans-serif;
+  font-size: 1.3rem;
+  color: #4a4a4a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+/* Stiker Emoticon Lucu */
+.sticker {
+  position: absolute;
+  font-size: 1.3rem;
+  z-index: 3;
+  pointer-events: none;
+}
+.sticker.top-left { top: -10px; left: -6px; }
+.sticker.top-right { top: -10px; right: -6px; }
+/* === FITUR 4: SPECIAL PLAYLIST === */
+.playlist-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.music-player {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 182, 193, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 35px 30px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 340px;
+    margin-top: 30px;
+}
+
+.album-art {
+    width: 130px;
+    height: 130px;
+    background: linear-gradient(135deg, #d1306e, #ffb6c1);
+    border-radius: 50%;
+    margin: 0 auto 25px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    animation: spin 12s linear infinite;
+    animation-play-state: paused;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.song-info { margin-bottom: 25px; }
+.song-info h3 { font-size: 1.35rem; color: #fce4ec; margin-bottom: 6px; font-weight: 600; }
+.song-info p { font-size: 0.95rem; color: #ffb6c1; opacity: 0.8; }
+.progress-container { background: rgba(255, 255, 255, 0.2); border-radius: 10px; cursor: pointer; margin-bottom: 6px; height: 6px; width: 100%; }
+.progress-bar { background: #ffb6c1; border-radius: 10px; height: 100%; width: 0%; transition: width 0.1s linear; }
+.time-info { display: flex; justify-content: space-between; font-size: 0.8rem; color: #fce4ec; opacity: 0.7; margin-bottom: 25px; }
+.player-controls { display: flex; justify-content: center; align-items: center; gap: 25px; }
+.control-btn { background: none; border: none; color: #fce4ec; font-size: 1.6rem; cursor: pointer; transition: transform 0.2s ease, color 0.2s ease; -webkit-tap-highlight-color: transparent; }
+.control-btn:hover { color: #ffb6c1; transform: scale(1.1); }
+
+.play-btn {
+    font-size: 2rem;
+    background-color: rgba(255, 182, 193, 0.15);
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 182, 193, 0.3);
+}
+.play-btn:hover { background-color: rgba(255, 182, 193, 0.3); transform: scale(1.05); }
+
+/* === FITUR 5: SHAKE THE JAR === */
+.jar-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.jar-container {
+    font-size: 6.5rem;
+    cursor: pointer;
+    position: relative;
+    margin: 40px 0;
+    transition: transform 0.2s ease;
+    display: inline-block;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.jar-hearts { position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-size: 1.5rem; }
+.shake-animation { animation: jarShake 0.5s ease-in-out; }
+
+@keyframes jarShake {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    20% { transform: translate(-8px, 5px) rotate(-10deg); }
+    40% { transform: translate(8px, -5px) rotate(10deg); }
+    60% { transform: translate(-6px, -5px) rotate(-5deg); }
+    80% { transform: translate(6px, 5px) rotate(5deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.note-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(41, 16, 31, 0.7);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.hidden-note { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.note-paper {
+    background: #fff9e6;
+    color: #4a3319;
+    padding: 35px 25px;
+    border-radius: 8px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    max-width: 320px;
+    width: 85%;
+    transform: scale(0.7);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    text-align: center;
+    border-left: 5px dashed #d1a153;
+    border-right: 5px dashed #d1a153;
+}
+
+.note-modal:not(.hidden-note) .note-paper { transform: scale(1); }
+#close-note-btn { margin-top: 25px; background: #d1a153; color: white; border: none; padding: 8px 22px; border-radius: 20px; cursor: pointer; font-family: 'Playfair Display', serif; font-size: 0.95rem; transition: background 0.2s; }
+#close-note-btn:hover { background: #b5863f; }
+
+/* === SCROLL REVEAL ANIMATION EFFECT === */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+    will-change: opacity, transform;
+}
+
+.scroll-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* === FITUR 0: LAYAR UCAPAN UTAMA (HAPPY BIRTHDAY) === */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    text-align: center;
+    width: 100%;
+}
+
+.special-day-text {
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    color: #ffb6c1; 
+    margin-bottom: 25px;
+    opacity: 0.9;
+}
+
+.hero-title {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    line-height: 1.1;
+    z-index: 10;
+}
+
+/* Format teks "Happy" dan "Sayang" (Putih, Tegak) */
+.hero-title .line-1, 
+.hero-title .line-3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: #ffffff;
+    font-weight: 400;
+}
+
+/* Format teks "Birthday" (Pink, Miring/Italic) */
+.hero-title .line-2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.8rem;
+    color: #ffb6c1;
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* Animasi & Posisi Bunga yang Tersebar di Latar */
+.hero-flowers .hf {
+    position: absolute;
+    opacity: 0.8;
+    animation: floatGently 4s ease-in-out infinite alternate;
+}
+
+.hf1 { top: 18%; left: 15%; font-size: 2rem; }
+.hf2 { top: 22%; right: 12%; font-size: 1.6rem; animation-delay: 0.5s; }
+.hf3 { bottom: 25%; left: 12%; font-size: 1.8rem; animation-delay: 1s; }
+.hf4 { bottom: 15%; right: 18%; font-size: 2.2rem; animation-delay: 1.5s; }
+
+.scroll-instruction {
+    position: absolute;
+    bottom: 30px;
+    font-size: 0.85rem;
+    color: #ffb6c1;
+    opacity: 0.7;
+    animation: bounce 2s infinite;
+}
+
+/* Container Utama Tombol Botol */
+.jar-wrapper {
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 150px;
+    height: 270px;
+    padding: 0;
+    margin: 30px auto;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Bagian Atas Tutup Botol */
+.jar-lid-top {
+    width: 76px;
+    height: 18px;
+    background: rgba(229, 124, 156, 0.85); /* Pink Transparan */
+    border-radius: 5px 5px 2px 2px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Bagian Dudukan Tutup Botol */
+.jar-lid-base {
+    width: 88px;
+    height: 10px;
+    background: rgba(229, 124, 156, 0.95);
+    border-radius: 4px;
+    margin-top: -2px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 2;
+}
+
+/* Badan Botol Transparan */
+.jar-body {
+    width: 84px;
+    height: 210px;
+    background: rgba(240, 150, 180, 0.12); /* Efek Kaca Pink Tipis */
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    border-bottom-left-radius: 22px;
+    border-bottom-right-radius: 22px;
+    border-top: none;
+    margin-top: -2px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3),
+                inset 0 0 15px rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(2px);
+}
+
+/* Pantulan Cahaya Vertikal pada Kaca */
+.glass-glare {
+    position: absolute;
+    top: 5%;
+    left: 6px;
+    width: 4px;
+    height: 88%;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 2px;
+}
+
+/* Gaya Kertas Catatan Kotak di Dalam */
+.floating-note {
+    position: absolute;
+    width: 34px;
+    height: 20px;
+    background: rgba(229, 124, 156, 0.45); /* Warna kertas pink merah muda */
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Posisi Acak Kertas Note Sesuai Contoh Gambar */
+.note-1 { top: 35px; left: 16px; transform: rotate(-6deg); }
+.note-2 { top: 60px; left: 40px; transform: rotate(8deg); }
+.note-3 { top: 100px; left: 36px; transform: rotate(-4deg); }
+.note-4 { top: 135px; left: 14px; transform: rotate(5deg); }
+.note-5 { top: 160px; left: 40px; transform: rotate(-8deg); }
+
+/* Pengaturan Hiasan Bunga Tempel */
+.jar-flower {
+    position: absolute;
+    font-size: 18px;
+    z-index: 3;
+    filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.25));
+    pointer-events: none;
+}
+.flower-top { top: -6px; left: -12px; font-size: 20px; } /* Bunga pink di pundak botol */
+.flower-mid { top: 110px; left: 8px; }                   /* Bunga kuning tengah */
+.flower-bot { top: 170px; left: 22px; }                  /* Bunga kuning bawah */
+
+/* Container Utama Glassmorphism */
+.glass-passcode-container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    padding: 40px 30px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    position: relative;
+    margin: auto;
+}
+
+/* Ornamen Bunga Atas */
+.flower-badge {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 35px;
+    filter: drop-shadow(0 0 10px rgba(255, 182, 193, 0.5));
+}
+
+/* Teks Judul */
+.passcode-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: #fff;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+.passcode-subtitle {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 25px;
+}
+
+/* Indikator 6 Titik PIN */
+.pin-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px; /* Jarak antar titik sedikit disesuaikan */
+    margin-bottom: 30px;
+}
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 182, 193, 0.5);
+    transition: all 0.3s ease;
+}
+.dot.filled {
+    background: #ffb6c1;
+    box-shadow: 0 0 10px #ffb6c1;
+    border-color: #ffb6c1;
+}
+
+/* Grid Tombol Angka */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    justify-items: center;
+    margin-bottom: 20px;
+}
+.key {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 1.5rem;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.key:active {
+    background: rgba(255, 182, 193, 0.2);
+    border-color: #ffb6c1;
+    transform: scale(0.95);
+    box-shadow: 0 0 15px rgba(255, 182, 193, 0.4);
+}
+.action-key {
+    font-size: 1.2rem;
+    background: transparent;
+    border: none;
+}
+
+/* Teks Hint di Bawah */
+.hint-text {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 15px;
+}
+/* --- UCAPAN TEMAN (VELOCITY SCROLL) --- */
+.wishes-section .section-label,
+.wishes-section h2,
+.wishes-section .section-desc {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- UCAPAN TEMAN (MANUAL HORIZONTAL SCROLL) --- */
+.velocity-container {
+    width: 100%;
+    overflow-x: auto; /* Mengaktifkan geser manual ke samping */
+    overflow-y: hidden;
+    padding: 20px 0;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch; /* Sangat mulus untuk HP */
+    scrollbar-width: none; /* Menyembunyikan garis scroll di Firefox */
+}
+/* --- CUSTOM SCROLLBAR HORIZONTAL (DI BAWAH FOTO) --- */
+.velocity-container {
+    width: 100%;
+    overflow-x: auto; /* Memastikan scroll horizontal aktif */
+    overflow-y: hidden;
+    padding: 20px 0 15px 0; /* Memberikan sedikit ruang di bawah untuk scrollbar */
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    
+    /* Setelan untuk browser Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: #ffb6c1 rgba(255, 255, 255, 0.1);
+}
+
+/* Kustomisasi Tampilan Scrollbar Horizontal (Chrome, Safari, Edge) */
+.velocity-container::-webkit-scrollbar {
+    height: 6px; /* Ketebalan batang scrollbar horizontal */
+    display: block !important; /* Memastikan scrollbar selalu muncul */
+}
+
+.velocity-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1); /* Jalur lintasan scrollbar */
+    border-radius: 10px;
+    margin: 0 30px; /* Jarak sejajar dengan foto pertama & terakhir */
+}
+
+.velocity-container::-webkit-scrollbar-thumb {
+    background: #ffb6c1; /* Warna tombol/indicator scrollbar */
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(255, 182, 193, 0.6); /* Efek kilau halus */
+}
+
+.velocity-container::-webkit-scrollbar-thumb:active {
+    background: #ff8da1; /* Warna saat tombol scrollbar sedang ditarik */
+}
+
+.velocity-track {
+    display: flex;
+    gap: 15px;
+    padding: 0 30px;
+    width: max-content;
+}
+
+.chat-screenshot {
+    width: 200px; /* Sedikit dikecilkan agar terlihat ada foto lain di sebelahnya */
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 182, 193, 0.4);
+    object-fit: cover;
+    cursor: pointer; /* Menandakan bisa diklik */
+    transition: transform 0.60s ease-out;
+    will-change: transform;
+}
+.chat-screenshot:active {
+    transform: scale(0.95); /* Efek mengecil sedikit saat ditekan */
+}
+
+/* --- DESAIN MODAL FOTO MEMBESAR --- */
+.photo-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85); /* Latar belakang gelap transparan */
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+.photo-modal:not(.hidden-modal) {
+    opacity: 1;
+    visibility: visible;
+}
+.photo-modal-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 85%;
+    transform: scale(0.8);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efek memantul mulus */
+}
+.photo-modal:not(.hidden-modal) .photo-modal-content {
+    transform: scale(1);
+}
+.enlarged-photo {
+    width: 100%;
+    height: auto;
+    max-height: 80vh;
+    border-radius: 15px;
+    border: 2px solid #ffb6c1;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+.close-photo-btn {
+    position: absolute;
+    top: -45px;
+    right: 0;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 35px;
+    cursor: pointer;
+    outline: none;
+}
+/* --- INI BUAT BINGKAI PALAROID --- */
+.wishes-section {
+    padding: 60px 0;
+    overflow: hidden;
+    text-align: center; 
+}
+
+.velocity-container {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 20px 0 25px 0;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #ffb6c1 rgba(255, 255, 255, 0.1);
+}
+
+.velocity-track {
+    display: flex;
+    gap: 20px;
+    padding: 0 30px;
+    width: max-content;
+    background: transparent; /* Menghapus papan putih panjang */
+    align-items: flex-start;
+}
+
+/* CARD BINGKAI POLAROID PER FOTO */
+.polaroid-card {
+    background: #ffffff;
+    padding: 12px 12px 20px 12px; 
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    transition: transform 0.15s ease-out;
+    will-change: transform;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: max-content;
+}
+
+.polaroid-card:active {
+    transform: scale(0.95); /* Efek membal saat ditekan */
+}
+
+.chat-screenshot {
+    width: 190px; /* Ukuran pas untuk HP */
+    height: auto;
+    aspect-ratio: 3 / 4;
+    border-radius: 8px;
+    object-fit: cover;
+    display: block;
+}
+/* --- buat tulisan palaroid --- */
+.polaroid-caption {
+    font-family: 'Playfair Display', serif; 
+    font-size: 1.1rem;
+    color: #38192b; 
+    margin-top: 15px; 
+    margin-bottom: 0;
+    text-align: center;
+    font-style: italic;
+    font-weight: 500;
+}
+/* 1. Pangkas habis ruang kosong di bawah wadah polaroid */
+.polaroid-stack-container {
+    padding-bottom: 10px !important; /* Mengubah dari 300px/120px menjadi 10px */
+}
+
+/* 2. Pastikan foto polaroid TERAKHIR tidak mendorong bagian bawahnya */
+.polaroid-card-sticky:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* 3. Dekatkan posisi bagian "Wishes From Friends" ke atas */
+.wishes-section {
+    padding-top: 40px !important;
+    margin-top: 40px  !important;
+}
+
+/* 4. Hilangkan sisa jarak pada pembungkus galeri */
+.gallery-section {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    min-height: auto !important;
+}
+/* 1. Mengurangi jarak bawah pada bagian Wishes / Messages of Love */
+.wishes-section {
+    padding-bottom: 10px !important;
+    margin-bottom: 0 !important;
+}
+
+/* 2. Mengurangi jarak atas pada bagian Special Playlist (OUR SOUNDTRACK) */
+.playlist-section,
+.music-section,
+.soundtrack-section {
+    padding-top: 40px !important;
+    margin-top: 0 !important;
+}
+/* 1. Hapus paksa jarak dan tinggi bawaan pada bagian Pemutar Musik */
+.playlist-section,
+.music-section,
+.soundtrack-section {
+    min-height: auto !important;
+    height: auto !important;
+    padding-bottom: 10px !important;
+    margin-bottom: 0 !important;
+}
+
+/* 2. Hapus paksa jarak dan tinggi bawaan pada bagian Botol Kaca */
+.jar-section,
+.surprise-section,
+.surprises-section,
+.shake-section,
+.little-surprises-section {
+    min-height: auto !important;
+    height: auto !important;
+    padding-top: 60px !important;
+    margin-top: 0 !important;
+}

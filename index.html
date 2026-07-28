@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday bettang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="falling-flowers-container"></div>
+
+    <div id="passcode-screen">
+        <div class="glass-passcode-container">
+            <!-- Ornamen Bunga Atas -->
+            <div class="flower-badge">🌸</div>
+            
+            <h2 class="passcode-title">For You, My Love</h2>
+            <p class="passcode-subtitle">Enter our secret code</p>
+            
+            <!-- 4 Titik Indikator PIN -->
+            <div class="pin-dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+
+            <!-- Papan Tombol Angka (Keypad) -->
+            <div class="keypad">
+                <button class="key">1</button>
+                <button class="key">2</button>
+                <button class="key">3</button>
+                <button class="key">4</button>
+                <button class="key">5</button>
+                <button class="key">6</button>
+                <button class="key">7</button>
+                <button class="key">8</button>
+                <button class="key">9</button>
+                <button class="key action-key" id="clear-btn">×</button>
+                <button class="key">0</button>
+                <button class="key action-key" id="backspace-btn">⌫</button>
+            </div>
+            
+            <p id="error-msg" class="error-hidden">Wrong code, try again 🤍</p>
+            <p class="hint-text">Hint: our special date 💕</p>
+        </div>
+    </div>
+    <div id="gift-screen" class="hidden">
+        <p class="glow-text">✨ Opening your gift... ✨</p>
+        <div class="gift-container" id="open-gift-btn">
+            <div class="gift-box">
+                <div class="gift-lid"></div>
+                <div class="gift-ribbon-x"></div>
+                <div class="gift-ribbon-y"></div>
+            </div>
+        </div>
+        <p class="instruction">pencet kadonya sayang</p>
+    </div>
+
+    <div id="main-screen" class="hidden-main">
+        
+        <!-- BAGIAN 0: LAYAR UCAPAN UTAMA (SESUAI GAMBAR) -->
+        <section class="hero-section scroll-reveal">
+            <!-- Hiasan bunga yang tersebar -->
+            <div class="hero-flowers">
+                <span class="hf hf1">🌺</span>
+                <span class="hf hf2">🌸</span>
+                <span class="hf hf3">🌼</span>
+                <span class="hf hf4">🌸</span>
+            </div>
+            
+            <p class="special-day-text">🌸 Your Special Day 🌸</p>
+            
+            <h1 class="hero-title">
+                <span class="line-1">Happy</span>
+                <span class="line-2">Birthday</span>
+                <span class="line-3">Sayang</span>
+            </h1>
+
+            <p class="scroll-instruction">Scroll ke bawah ⬇️</p>
+        </section>
+
+        <!-- BAGIAN 1: DIGITAL BOUQUET -->
+        <section class="bouquet-section scroll-reveal">
+            <p class="section-label">— MY FIRST GIFT —</p>
+            <h2>A Digital Bouquet</h2>
+            <p class="section-desc">Each flower holds a little message just for you</p>
+            
+            <div class="bouquet-interactive-area">
+                <!-- 5 Bunga yang melayang di atas -->
+                <div class="flower-item f1" data-msg="Seperti bunga sakura yang mekar dengan sempurna, cintaku padamu pun tumbuh dengan indah dan akan selalu kujaga selamanya, HATSEKKKK. 🌸">🌸</div>
+                <div class="flower-item f2" data-msg="sayang, kalau aku jadi bunga matahari, kamu adalah matahari yang membuatku tetap tegak dan penuh warna setiap harinya. 🌻">🌻</div>
+                <div class="flower-item f3" data-msg="sayangggg, cintaku kekamu itu kaya bunga mawar, indah dan menawan, namun akan selalu aku jaga meski harus berhadapan dengan duri sekalipun, ANJAYYY. 🌹">🌹</div>
+                <div class="flower-item f4" data-msg="Cinta kita itu kaya bunga yang sedang mekar dengan indahnya. Setiap momen bersamamu, kamu membuat hatiku selalu bermekaran. 🌼">🌼</div>
+                <div class="flower-item f5" data-msg="Setiap warna tulip itu menyimpan cerita, dan bagiku, warna terindah di dunia ini adalah senyummu yang selalu berhasil menghiasi hari-hariku dengan penuh warna. 🌷">🌷</div>
+
+                <!-- Vas Pink Transparan & Tangkai (Sesuai Gambar Terbaru) -->
+                <div class="vase-wrapper">
+                    <div class="vase-stems">
+                        <!-- Tangkai 1 (Kiri Luar) -->
+                        <div class="stem s1"></div>
+                        <!-- Tangkai 2 (Kiri Dalam dengan Daun) -->
+                        <div class="stem s2">
+                            <div class="leaf leaf-left"></div>
+                            <div class="leaf leaf-right"></div>
+                        </div>
+                        <!-- Tangkai 3 (Tengah) -->
+                        <div class="stem s3"></div>
+                        <!-- Tangkai 4 (Kanan Dalam dengan Daun) -->
+                        <div class="stem s4">
+                            <div class="leaf leaf-left"></div>
+                            <div class="leaf leaf-right"></div>
+                        </div>
+                        <!-- Tangkai 5 (Kanan Luar) -->
+                        <div class="stem s5"></div>
+                    </div>
+                    <div class="vase-base">
+                        <div class="vase-ear-l"></div>
+                        <div class="vase-ear-r"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bouquet-msg-box" class="bouquet-msg-hidden">
+                <p id="bouquet-msg-text">SAYANG PENCET BUNGANYA YAAA</p>
+            </div>
+            
+            <p class="instruction-text">SAYANG PENCET BUNGANYA YAAA</p>
+        </section>
+
+        <section class="letter-section scroll-reveal">
+            <p class="section-label">— FROM MY HEART —</p>
+            <h2>A Letter For You</h2>
+            
+            <div class="letter-paper">
+                <div class="floral-decor top-decor">🌸 🌼 🌸</div>
+                <p class="letter-date">June 10</p>
+                
+                <h3 class="greeting">My Uyuut Betta,</h3>
+                
+                <p class="letter-body">
+                    On this most special day, I want you to know that every single day with you is a gift beyond measure. You bring light into every corner of my life — even on the darkest days.
+                    <br><br>
+                    Your laughter is the most beautiful music I have ever heard. The way you see the world — with wonder and kindness — inspires me every day to become a better person.
+                    <br><br>
+                    Thank you for being you. On this birthday of yours, I wish that all your dreams come true, all your prayers are answered, and all your happiness multiplied tenfold. You deserve every beautiful thing this world has to offer.
+                </p>
+                
+                <p class="ps-text">P.S. — I will always be here for you, today, tomorrow, and forever 🤍</p>
+                
+                <div class="signature">
+                    <p>With all my love,</p>
+                    <h4 class="sender-name">Rizky</h4>
+                </div>
+                <div class="floral-decor bottom-decor">🌸 🌼 🌸</div>
+            </div>
+        </section>
+
+        <section class="gallery-section scroll-reveal">
+            <p class="section-label">— PRECIOUS MOMENTS —</p>
+            <h2>Our Photo Memories</h2>
+            <p class="section-desc">Every picture tells a beautiful story of us</p>
+            <div class="polaroid-stack-container">
+  
+  <div class="polaroid-card-sticky" style="--card-index: 1;">
+    <div class="polaroid-frame">
+      <span class="sticker top-left">🌸</span>
+      <img src="images/betta-mpush.jpg" alt="Memory 1" class="polaroid-img chat-screenshot">
+      <div class="polaroid-caption">cantikku 💞</div>
+    </div>
+  </div>
+
+  <div class="polaroid-card-sticky" style="--card-index: 2;">
+    <div class="polaroid-frame">
+      <span class="sticker top-right">✨</span>
+      <img src="images/betta-coklat.jpg" alt="Memory 2" class="polaroid-img chat-screenshot">
+      <div class="polaroid-caption">cintaku 🤍</div>
+    </div>
+  </div>
+
+  <div class="polaroid-card-sticky" style="--card-index: 3;">
+    <div class="polaroid-frame">
+      <span class="sticker top-left">💜</span>
+      <img src="images/betta-miror.jpg" alt="Memory 3" class="polaroid-img chat-screenshot">
+      <div class="polaroid-caption">kesayanganku 💜</div>
+    </div>
+  </div>
+
+  <div class="polaroid-card-sticky" style="--card-index: 4;">
+    <div class="polaroid-frame">
+      <span class="sticker top-right">🤎</span>
+      <img src="images/betta-kembar.jpg" alt="Memory 4" class="polaroid-img chat-screenshot">
+      <div class="polaroid-caption">kembaranku 🤎</div>
+    </div>
+  </div>
+
+  <div class="polaroid-card-sticky" style="--card-index: 5;">
+    <div class="polaroid-frame">
+      <span class="sticker top-left">🤍</span>
+      <img src="images/betta-blur.jpg" alt="Memory 5" class="polaroid-img chat-screenshot">
+      <div class="polaroid-caption">Cantiknya pacarku ✨</div>
+    </div>
+  </div>
+
+  <div class="polaroid-card-sticky" style="--card-index: 6;">
+    <div class="polaroid-frame">
+      <span class="sticker top-right">🖤</span>
+      <img src="images/betta-toystory.jpg" alt="Memory 6" class="polaroid-img chat-screenshot">
+      <div class="polaroid-caption">Jalan-jalan sore 🌇</div>
+    </div>
+  </div>
+
+  <div class="polaroid-card-sticky" style="--card-index: 7;">
+    <div class="polaroid-frame">
+      <span class="sticker top-left">💞</span>
+      <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=500" alt="Memory 7" class="polaroid-img chat-screenshot">
+      <div class="polaroid-caption">Tingkah konyolmu 🤪</div>
+    </div>
+  </div>
+
+  <div class="polaroid-card-sticky" style="--card-index: 8;">
+    <div class="polaroid-frame">
+      <span class="sticker top-right">🤎</span>
+      <img src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?q=80&w=500" alt="Memory 8" class="polaroid-img chat-screenshot">
+      <div class="polaroid-caption">Selalu gandengan 🤝</div>
+    </div>
+  </div>
+
+  <div class="polaroid-card-sticky" style="--card-index: 9;">
+    <div class="polaroid-frame">
+      <span class="sticker top-left">🤍</span>
+      <img src="https://images.unsplash.com/photo-1520116468816-95b69f847357?q=80&w=500" alt="Memory 9" class="polaroid-img chat-screenshot">
+      <div class="polaroid-caption">mau cium</div>
+    </div>
+  </div>
+
+  <div class="polaroid-card-sticky" style="--card-index: 10;">
+    <div class="polaroid-frame">
+      <span class="sticker top-right">💗</span>
+      <img src="https://images.unsplash.com/photo-1491555103944-7c647fd857e6?q=80&w=500" alt="Memory 10" class="polaroid-img chat-screenshot">
+      <div class="polaroid-caption">mau peluk</div>
+    </div>
+  </div>
+
+</div>
+        </section>
+
+        <!-- BAGIAN UCAPAN TEMAN (POLAROID INDIVIDUAL) -->
+        <section class="wishes-section scroll-reveal" id="wishes-section">
+            <p class="section-label">— WISHES FROM FRIENDS —</p>
+            <h2>Messages of Love</h2>
+            <p class="section-desc">Beberapa ucapan dari teman teman kamu</p>
+            
+            <div class="velocity-container">
+                <div class="velocity-track" id="velocity-track">
+                    <div class="polaroid-card">
+                        <img src="images/betta-blur.jpg" alt="Ucapan 1" class="chat-screenshot">
+                        <p class="polaroid-caption">Nishrina</p>
+                    </div>
+                    <div class="polaroid-card">
+                        <img src="images/betta-coklat.jpg" alt="Ucapan 2" class="chat-screenshot">
+                        <p class="polaroid-caption">Nishrina</p>
+                    </div>
+                    <div class="polaroid-card">
+                        <img src="images/betta-mpush.jpg" alt="Ucapan 3" class="chat-screenshot">
+                        <p class="polaroid-caption">Nishrina</p>
+                    </div>
+                    <div class="polaroid-card">
+                        <img src="images/betta-toystory.jpg" alt="Ucapan 4" class="chat-screenshot">
+                        <p class="polaroid-caption">Nishrina</p>
+                    </div>
+                    <div class="polaroid-card">
+                        <img src="images/betta-miror.jpg" alt="Ucapan 5" class="chat-screenshot">
+                        <p class="polaroid-caption">Nishrina</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="playlist-section scroll-reveal">
+            <p class="section-label">— OUR SOUNDTRACK —</p>
+            <h2>Special Playlist</h2>
+            <p class="section-desc">Songs that always remind me of you</p>
+
+            <div class="music-player">
+                <div class="album-art">🎵</div>
+                
+                <div class="song-info">
+                    <h3 id="song-title">Shape Of My Heart</h3>
+                    <p id="song-artist">Backstreet Boys</p>
+                </div>
+
+                <audio id="bg-music" src="audio/song.mp3" preload="auto"></audio>
+
+                <div class="progress-container" id="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+
+                <div class="time-info">
+                    <span id="current-time">0:00</span>
+                    <span id="total-duration">0:00</span>
+                </div>
+
+                <div class="player-controls">
+                    <button class="control-btn" id="prev-btn">⏮</button>
+                    <button class="control-btn play-btn" id="play-btn">▶</button>
+                    <button class="control-btn" id="next-btn">⏭</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="jar-section scroll-reveal">
+            <p class="section-label">— LITTLE SURPRISES —</p>
+            <h2>Shake the Jar</h2>
+            <p class="section-desc">Tap the jar to pull out a little note full of love</p>
+
+            <!-- GANTI DIMULAI DI SINI: Struktur HTML Botol Baru -->
+            <button id="jar-btn" class="jar-wrapper">
+                <!-- Tutup Botol -->
+                <div class="jar-lid-top"></div>
+                <div class="jar-lid-base"></div>
+                
+                <!-- Badan Botol Kaca -->
+                <div class="jar-body">
+                    <!-- Efek Kilauan Kaca -->
+                    <div class="glass-glare"></div>
+                    
+                    <!-- Kertas Catatan di Dalam Botol -->
+                    <div class="floating-note note-1"></div>
+                    <div class="floating-note note-2"></div>
+                    <div class="floating-note note-3"></div>
+                    <div class="floating-note note-4"></div>
+                    <div class="floating-note note-5"></div>
+                    
+                    <!-- Ornamen Bunga Sesuai Foto -->
+                    <span class="jar-flower flower-top">🌸</span>
+                    <span class="jar-flower flower-mid">🌼</span>
+                    <span class="jar-flower flower-bot">🌼</span>
+                </div>
+            </button>
+            <!-- GANTI BERAKHIR DI SINI -->
+
+            <div id="note-modal" class="note-modal hidden-note">
+                <div class="note-paper">
+                    <p id="note-text">Pesan manis akan muncul di sini...</p>
+                    <button id="close-note-btn">Close</button>
+                </div>
+            </div>
+        </section>
+        <div id="photo-modal" class="photo-modal hidden-modal">
+            <div class="photo-modal-content">
+                <button id="close-photo-btn" class="close-photo-btn">×</button>
+                <img src="" alt="Enlarged Chat" id="enlarged-img" class="enlarged-photo">
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
